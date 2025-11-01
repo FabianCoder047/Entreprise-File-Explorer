@@ -27,7 +27,12 @@ class UserController extends Controller
     public function getUser($id)
     {
         $user = User::findOrFail($id);
-        return response()->json($user, 200)->first();
+        return response()->json([
+            'nom' => $user->nom,
+            'prenom' => $user->prenom,
+            'email' => $user->email,
+            'role' => $user->role,
+        ], 200);
     }
     //Création d'un utilisateur avec mot de passe temporaire
     public function createUser(Request $request)
