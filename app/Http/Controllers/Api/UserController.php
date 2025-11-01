@@ -28,6 +28,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         return response()->json([
+            'id' => $user->id,
             'nom' => $user->nom,
             'prenom' => $user->prenom,
             'email' => $user->email,
